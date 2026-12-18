@@ -95,8 +95,10 @@ export const profile: Profile = {
     "Have a project, a job opportunity, or just want to say hi? Send me a message and I'll get back to you as soon as I can.",
 
   themeSong: {
-    title: 'Whisper',
+    title: 'Lose Control',
     artist: 'Evanescence',
-    spotifyUri: 'spotify:track:1TU3KOnNwSERgNbF2Yzl7N',
+    previewUrl:
+      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/58/d4/4a/58d44ad5-e2fb-37f4-51b9-e410e25708d5/mzaf_14990133492139170660.plus.aac.p.m4a',
+    trackUrl: 'https://music.apple.com/id/album/lose-control/1440634103?i=1440634248',
   },
 }

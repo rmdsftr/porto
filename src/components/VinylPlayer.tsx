@@ -1,5 +1,5 @@
 import Icon from './Icon'
-import { spotifyUrl, useSpotifyPlayer } from '../hooks/useSpotifyPlayer'
+import { useThemeSongPlayer } from '../hooks/useThemeSongPlayer'
 import type { ThemeSong } from '../types/profile'
 
 type VinylPlayerProps = {
@@ -14,10 +14,10 @@ function formatTime(ms: number) {
 }
 
 export default function VinylPlayer({ song, photo, photoAlt }: VinylPlayerProps) {
-  const { hostRef, ready, playing, position, duration, repeat, togglePlay, restart, toggleRepeat } = useSpotifyPlayer(
-    song.spotifyUri,
-  )
+  const { audioRef, ready, playing, failed, position, duration, repeat, togglePlay, restart, toggleRepeat, seek } =
+    useThemeSongPlayer(song.previewUrl)
   const progress = `${duration > 0 ? Math.min((position / duration) * 100, 100) : 0}%`
+  const seekable = ready && duration > 0
 
   return (
     <div className={playing ? 'player playing' : 'player'}>
@@ -30,9 +30,21 @@ export default function VinylPlayer({ song, photo, photoAlt }: VinylPlayerProps)
       </div>
 
       <div className="player-progress">
-        <div className="player-bar" aria-hidden="true">
+        <div className="player-bar">
           <span className="player-bar-fill" style={{ width: progress }} />
           <span className="player-bar-knob" style={{ left: progress }} />
+          <input
+            className="player-seek"
+            type="range"
+            min={0}
+            max={duration || 0}
+            step={1000}
+            value={position}
+            onChange={(event) => seek(Number(event.target.value))}
+            aria-label={`Seek within ${song.title}`}
+            aria-valuetext={formatTime(position)}
+            disabled={!seekable}
+          />
         </div>
         <p className="player-time">
           <span>{formatTime(position)}</span>
@@ -73,11 +85,12 @@ export default function VinylPlayer({ song, photo, photoAlt }: VinylPlayerProps)
         </button>
       </div>
 
-      <a className="player-credit" href={spotifyUrl(song.spotifyUri)} target="_blank" rel="noreferrer">
-        <span className="player-credit-label">Now playing</span> {song.title} by {song.artist}
+      <a className="player-credit" href={song.trackUrl} target="_blank" rel="noreferrer">
+        <span className="player-credit-label">{failed ? 'Listen to' : 'Now playing'}</span> {song.title} by{' '}
+        {song.artist}
       </a>
 
-      <div ref={hostRef} className="player-embed" inert />
+      <audio ref={audioRef} src={song.previewUrl} preload="metadata" />
     </div>
   )
 }

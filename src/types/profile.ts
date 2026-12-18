@@ -27,7 +27,8 @@ export type TimelineItem = {
 export type ThemeSong = {
   title: string
   artist: string
-  spotifyUri: string
+  previewUrl: string
+  trackUrl: string
 }
 
 export type Profile = {
