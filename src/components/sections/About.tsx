@@ -9,7 +9,7 @@ export default function About() {
   const { status } = profile
 
   return (
-    <LazySection id="about" className="about" labelledBy="name-title">
+    <LazySection id="about" className="about" labelledBy="name-title" eagerOnMobile>
       <div className="container">
         <Frame>
           <div className="about-photo">

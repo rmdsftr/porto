@@ -6,13 +6,18 @@ type LazySectionProps = {
   id: string
   className: string
   labelledBy: string
+  eagerOnMobile?: boolean
   children: ReactNode
 }
 
 const opened = new Set<string>()
 
-export default function LazySection({ id, className, labelledBy, children }: LazySectionProps) {
-  const [status, setStatus] = useState(() => (opened.has(id) ? 'ready' : 'pending'))
+const isMobile = () => window.matchMedia('(max-width: 720px)').matches
+
+export default function LazySection({ id, className, labelledBy, eagerOnMobile = false, children }: LazySectionProps) {
+  const [status, setStatus] = useState(() =>
+    opened.has(id) || (eagerOnMobile && isMobile()) ? 'ready' : 'pending',
+  )
   const section = useRef<HTMLElement>(null)
   const shell = useRef<DOMRect>(null)
 
