@@ -9,10 +9,18 @@ export const profile: Profile = {
   nickname: 'Rani',
   role: 'Software Engineer',
   focus: 'Backend Development',
-  alsoHandles: 'Also handles mobile & web',
   tagline:
     'I build reliable and maintainable applications with multi-tier and layered architectures, MVC, and MVVM. I work across backend, mobile, and web development using Go, Node.js, Flutter, and React',
-  location: 'Pekanbaru, Riau, Indonesia (open to relocation)',
+  library: {
+    label: 'PERSONAL ENGINEERING LIBRARY',
+    volume: 'VOL. 1',
+    title: 'Where thoughts become systems',
+    description:
+      'Every system begins as a thought, quiet and unfinished. Given the right language, a careful design, and a clean structure, it learns to stand on its own. Guiding it there is my craft as a software engineer.',
+    topics: ['Golang', 'System Design', 'Clean Architecture'],
+  },
+  location: 'Pekanbaru, Riau, Indonesia',
+  locationNote: '(open to relocation)',
   photo: foto,
   cvUrl: cv,
   email,
@@ -69,7 +77,7 @@ export const profile: Profile = {
       place: 'Andalas University',
       period: 'Aug 2022 — Oct 2026',
       description:
-        'GPA 3.78/4.00',
+        'GPA 3.78 / 4.00',
     },
   ],
 

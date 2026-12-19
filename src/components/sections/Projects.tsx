@@ -1,59 +1,58 @@
 import { Link } from 'react-router'
+import BookCover from '../BookCover'
+import Chapter from '../Chapter'
+import Chips from '../Chips'
 import Icon from '../Icon'
-import ProjectStatusBadge from '../ProjectStatus'
-import Section from '../Section'
-import { projects } from '../../data/project'
+import { projects, volumeLabel } from '../../data/project'
+import type { Project } from '../../types/project'
 
 function rememberProjectsSection() {
   window.history.replaceState(window.history.state, '', '#projects')
 }
 
+function Volume({ project, index }: { project: Project; index: number }) {
+  const linkContent = (
+    <>
+      VIEW PROJECT DETAIL
+      <Icon name="arrowRight" size={16} />
+    </>
+  )
+
+  return (
+    <article className="volume">
+      <BookCover index={index} title={project.title} />
+
+      <div className="volume-body">
+        <div className="meta-row">
+          <span className="meta-label">{volumeLabel(index)}</span>
+          {project.status && <span className="chip">{project.status}</span>}
+        </div>
+        <h3 className="volume-title">{project.title}</h3>
+        <p className="volume-description">{project.description}</p>
+        <Chips items={project.tags} label="Tech stack" />
+
+        {project.detail ? (
+          <Link to={`/projects/${project.slug}`} className="volume-link" onClick={rememberProjectsSection}>
+            {linkContent}
+          </Link>
+        ) : (
+          <span className="volume-link" aria-disabled="true" title="Coming soon">
+            {linkContent}
+          </span>
+        )}
+      </div>
+    </article>
+  )
+}
+
 export default function Projects() {
   return (
-    <Section eyebrow="III · Projects" title="The Discography" subtitle="Featured projects">
-      <div className="tracks">
-        {projects.map((project, i) => {
-          const number = String(i + 1).padStart(2, '0')
-
-          return (
-            <article key={project.slug} className="track" data-variant={i % 3}>
-              <div className="track-vinyl-wrap" aria-hidden="true">
-                <div className="track-vinyl">
-                  <span className="track-vinyl-label">{number}</span>
-                </div>
-              </div>
-
-              <div className="track-body">
-                <div className="track-meta">
-                  <span className="track-number">Track {number}</span>
-                  {project.status && <ProjectStatusBadge status={project.status} />}
-                </div>
-                <h3>{project.title}</h3>
-                <p className="track-desc">{project.description}</p>
-                <ul className="tags tags-plain">
-                  {project.tags.map((tag) => (
-                    <li key={tag} className="tag">
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-
-                {project.detail ? (
-                  <Link to={`/projects/${project.slug}`} className="track-link" onClick={rememberProjectsSection}>
-                    View project detail
-                    <Icon name="arrowRight" size={15} />
-                  </Link>
-                ) : (
-                  <span className="track-link" aria-disabled="true" title="Coming soon">
-                    View project detail
-                    <Icon name="arrowRight" size={15} />
-                  </span>
-                )}
-              </div>
-            </article>
-          )
-        })}
+    <Chapter id="projects" subtitle="Featured projects" raised>
+      <div>
+        {projects.map((project, i) => (
+          <Volume key={project.slug} project={project} index={i} />
+        ))}
       </div>
-    </Section>
+    </Chapter>
   )
 }

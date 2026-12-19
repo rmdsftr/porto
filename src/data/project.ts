@@ -2,6 +2,8 @@ import type { Project } from '../types/project'
 import envirooMobilePreview from '../assets/bank-sampah/preview-mobile-app.webp'
 import envirooWebPreview from '../assets/bank-sampah/preview-app-web.png'
 
+export const volumeLabel = (index: number) => `VOL. ${String(index + 1).padStart(2, '0')}`
+
 export const projects: Project[] = [
   {
     slug: 'digital-waste-bank',

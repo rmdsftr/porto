@@ -31,14 +31,23 @@ export type ThemeSong = {
   trackUrl: string
 }
 
+export type Library = {
+  label: string
+  volume: string
+  title: string
+  description: string
+  topics: string[]
+}
+
 export type Profile = {
   name: string
   nickname: string
   role: string
   focus?: string
-  alsoHandles?: string
   tagline: string
+  library: Library
   location: string
+  locationNote?: string
   photo: string
   cvUrl: string
   email: string

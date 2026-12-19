@@ -1,26 +1,32 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useRef } from 'react'
+import { isPassing, onArrive } from './useSectionJump'
 
-export function useInView<T extends Element>(rootMargin = '-80px 0px 200px 0px') {
+export function useInView<T extends Element>(sectionId: string, onEnter: () => void) {
   const ref = useRef<T>(null)
-  const [inView, setInView] = useState(false)
+  const enter = useEffectEvent(onEnter)
 
   useEffect(() => {
     const element = ref.current
     if (!element) return
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin },
-    )
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.at(-1)?.isIntersecting || isPassing(sectionId)) return
+      observer.disconnect()
+      stopWaiting()
+      enter()
+    })
     observer.observe(element)
 
-    return () => observer.disconnect()
-  }, [rootMargin])
+    const stopWaiting = onArrive(() => {
+      observer.unobserve(element)
+      observer.observe(element)
+    })
 
-  return [ref, inView] as const
+    return () => {
+      observer.disconnect()
+      stopWaiting()
+    }
+  }, [sectionId])
+
+  return ref
 }

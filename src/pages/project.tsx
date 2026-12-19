@@ -1,14 +1,16 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router'
+import BookCover from '../components/BookCover'
+import Chips from '../components/Chips'
 import Icon from '../components/Icon'
 import ImageSlider from '../components/ImageSlider'
-import ProjectStatusBadge from '../components/ProjectStatus'
 import NotFound from './not-found'
 import { projects } from '../data/project'
 
 export default function ProjectPage() {
   const { slug } = useParams()
-  const project = projects.find((p) => p.slug === slug)
+  const index = projects.findIndex((p) => p.slug === slug)
+  const project = projects[index]
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
@@ -35,37 +37,34 @@ export default function ProjectPage() {
         </Link>
 
         <header className="project-header">
-          <div className="project-eyebrow-row">
-            <p className="section-eyebrow">Project</p>
-            {project.status && <ProjectStatusBadge status={project.status} />}
+          <BookCover index={index} title={project.title} />
+          <div className="project-heading">
+            <div className="meta-row">
+              <p className="meta-label">Project</p>
+              {project.status && <span className="chip">{project.status}</span>}
+            </div>
+            <h1 className="project-title">{project.title}</h1>
+            {detail.appName && (
+              <p className="project-app">
+                App name <strong>{detail.appName}</strong>
+              </p>
+            )}
+            <p className="project-lead">{detail.overview ?? project.description}</p>
           </div>
-          <h1>{project.title}</h1>
-          {detail.appName && (
-            <p className="project-app">
-              App name <strong>{detail.appName}</strong>
-            </p>
-          )}
-          <p className="project-lead">{detail.overview ?? project.description}</p>
         </header>
 
         <section className="project-block">
           <h2>Repositories</h2>
           <div className="repos">
             {detail.repos.map((repo) => (
-              <div key={repo.name} className="card repo">
-                <h3 className="repo-name">{repo.name}</h3>
+              <div key={repo.name} className="repo">
+                <h3>{repo.name}</h3>
                 <dl>
                   <dt>Architecture</dt>
                   <dd>{repo.architecture}</dd>
                   <dt>Tech stack</dt>
                   <dd>
-                    <ul className="tags">
-                      {repo.tech.map((tech) => (
-                        <li key={tech} className="tag">
-                          {tech}
-                        </li>
-                      ))}
-                    </ul>
+                    <Chips items={repo.tech} label="Tech stack" />
                   </dd>
                 </dl>
               </div>
@@ -98,7 +97,7 @@ export default function ProjectPage() {
             {sourceLinks.length > 0 && (
               <div className="source-links">
                 {sourceLinks.map((repo) => (
-                  <a key={repo.name} href={repo.url} target="_blank" rel="noreferrer" className="btn btn-outline">
+                  <a key={repo.name} href={repo.url} target="_blank" rel="noreferrer" className="outline-btn">
                     <Icon name="github" size={18} />
                     {repo.name}
                   </a>

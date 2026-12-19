@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import Frame from '../components/Frame'
 
 type NotFoundProps = {
   title?: string
@@ -10,18 +11,18 @@ export default function NotFound({
   message = "The page you're looking for doesn't exist or has been moved.",
 }: NotFoundProps) {
   return (
-    <section className="section contact">
+    <section className="title-page" aria-labelledby="not-found-title">
       <div className="container">
-        <header className="section-head">
-          <p className="section-eyebrow">404</p>
-          <h1 className="section-title">{title}</h1>
-        </header>
-        <p className="contact-text">{message}</p>
-        <div className="actions">
-          <Link to="/" className="btn btn-primary">
+        <Frame>
+          <p className="chapter-label">404</p>
+          <h1 id="not-found-title" className="chapter-title">
+            {title}
+          </h1>
+          <p className="title-page-text">{message}</p>
+          <Link to="/" className="gold-btn label-btn">
             Back to Home
           </Link>
-        </div>
+        </Frame>
       </div>
     </section>
   )

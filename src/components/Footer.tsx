@@ -8,10 +8,10 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} {profile.name}. Built with React + Vite.
         </p>
-        <button type="button" className="link-btn back-to-top" onClick={() => window.scrollTo({ top: 0 })}>
-          Back to top
+        <a href="#top" className="back-to-top">
+          BACK TO TOP
           <Icon name="arrowUp" size={14} />
-        </button>
+        </a>
       </div>
     </footer>
   )

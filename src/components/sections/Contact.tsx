@@ -1,19 +1,31 @@
+import Frame from '../Frame'
 import Icon from '../Icon'
-import Section from '../Section'
+import LazySection from '../LazySection'
 import SocialLinks from '../SocialLinks'
+import { chapters } from '../../data/navigation'
 import { profile } from '../../data/profile'
 
 export default function Contact() {
+  const { numeral, title } = chapters.contact
+
   return (
-    <Section eyebrow="IV · Contact — Encore" title="Let's work together" className="contact textured">
-      <p className="contact-text">{profile.contactText}</p>
-      <div className="actions">
-        <a href={`mailto:${profile.email}`} className="btn btn-primary btn-lg">
-          <Icon name="mail" size={18} />
-          {profile.email}
-        </a>
+    <LazySection id="contact" className="epilogue" labelledBy="contact-title">
+      <div className="container">
+        <Frame>
+          <p className="chapter-label">
+            Chapter {numeral} · {title}
+          </p>
+          <h2 id="contact-title" className="chapter-title">
+            Let's work together
+          </h2>
+          <p className="epilogue-text">{profile.contactText}</p>
+          <a href={`mailto:${profile.email}`} className="gold-btn epilogue-email">
+            <Icon name="mail" size={19} />
+            {profile.email}
+          </a>
+          <SocialLinks exclude={['mail']} />
+        </Frame>
       </div>
-      <SocialLinks exclude={['mail']} />
-    </Section>
+    </LazySection>
   )
 }
