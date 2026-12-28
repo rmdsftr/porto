@@ -54,10 +54,10 @@ const icons = {
       <path d="M12 15V3" />
     </>
   ),
-  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
-  close: <path d="M18 6 6 18M6 6l12 12" />,
   arrowRight: <path d="M5 12h14m-7-7 7 7-7 7" />,
   arrowLeft: <path d="M19 12H5m7 7-7-7 7-7" />,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  close: <path d="M18 6 6 18M6 6l12 12" />,
   arrowUp: <path d="m5 12 7-7 7 7M12 19V5" />,
   check: <path d="M20 6 9 17l-5-5" />,
   lock: (

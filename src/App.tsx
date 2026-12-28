@@ -1,23 +1,21 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 import Footer from './components/Footer'
-import HomeHeader from './components/HomeHeader'
-import PageHeader from './components/PageHeader'
+import Shelves from './components/Shelves'
 import Landing from './pages/landing'
 import NotFound from './pages/not-found'
 import './App.css'
-import './home.css'
 
 const ProjectPage = lazy(() => import('./pages/project'))
 
-function Header() {
-  return useLocation().pathname === '/' ? <HomeHeader /> : <PageHeader />
+function Backdrop() {
+  return useLocation().pathname === '/' ? null : <Shelves />
 }
 
 function App() {
   return (
     <BrowserRouter>
-      <Header />
+      <Backdrop />
       <main>
         <Suspense fallback={null}>
           <Routes>

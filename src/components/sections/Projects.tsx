@@ -1,16 +1,17 @@
 import { Link } from 'react-router'
 import BookCover from '../BookCover'
-import Chapter from '../Chapter'
 import Chips from '../Chips'
 import Icon from '../Icon'
-import { projects, volumeLabel } from '../../data/project'
+import { rememberPlace } from '../book/place'
+import { volumeLabel } from '../../data/project'
 import type { Project } from '../../types/project'
 
-function rememberProjectsSection() {
-  window.history.replaceState(window.history.state, '', '#projects')
+type VolumeProps = {
+  project: Project
+  index: number
 }
 
-function Volume({ project, index }: { project: Project; index: number }) {
+export default function Volume({ project, index }: VolumeProps) {
   const linkContent = (
     <>
       VIEW PROJECT DETAIL
@@ -21,18 +22,21 @@ function Volume({ project, index }: { project: Project; index: number }) {
   return (
     <article className="volume">
       <BookCover index={index} title={project.title} />
-
-      <div className="volume-body">
-        <div className="meta-row">
-          <span className="meta-label">{volumeLabel(index)}</span>
-          {project.status && <span className="chip">{project.status}</span>}
-        </div>
+      <div className="volume-heading">
+        <span className="meta-label">{volumeLabel(index)}</span>
         <h3 className="volume-title">{project.title}</h3>
+        {project.status && <span className="chip">{project.status}</span>}
+      </div>
+      <div className="volume-body">
         <p className="volume-description">{project.description}</p>
         <Chips items={project.tags} label="Tech stack" />
 
         {project.detail ? (
-          <Link to={`/projects/${project.slug}`} className="volume-link" onClick={rememberProjectsSection}>
+          <Link
+            to={`/projects/${project.slug}`}
+            className="volume-link"
+            onClick={() => rememberPlace(project.slug, 'projects')}
+          >
             {linkContent}
           </Link>
         ) : (
@@ -42,17 +46,5 @@ function Volume({ project, index }: { project: Project; index: number }) {
         )}
       </div>
     </article>
-  )
-}
-
-export default function Projects() {
-  return (
-    <Chapter id="projects" subtitle="Featured projects" raised>
-      <div>
-        {projects.map((project, i) => (
-          <Volume key={project.slug} project={project} index={i} />
-        ))}
-      </div>
-    </Chapter>
   )
 }

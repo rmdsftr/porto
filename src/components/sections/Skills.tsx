@@ -1,32 +1,30 @@
-import Chapter from '../Chapter'
 import { profile } from '../../data/profile'
+import type { SkillGroup } from '../../types/profile'
 
-export default function Skills() {
+function IndexList({ items }: { items: string[] }) {
   return (
-    <Chapter id="skills" subtitle="Tech stack and tools" raised>
-      <div className="index-grid">
-        {profile.skills.map((group) => (
-          <div key={group.category}>
-            <h3 className="category-title">{group.category}</h3>
-            <ul className="index-list">
-              {group.items.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
+    <ul className="index-list">
+      {items.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  )
+}
 
-        {profile.exploring && profile.exploring.length > 0 && (
-          <div className="reading-card">
-            <h3 className="category-title">Currently reading</h3>
-            <ul className="index-list">
-              {profile.exploring.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </div>
-    </Chapter>
+export function SkillEntry({ group }: { group: SkillGroup }) {
+  return (
+    <>
+      <h3 className="category-title">{group.category}</h3>
+      <IndexList items={group.items} />
+    </>
+  )
+}
+
+export function ReadingCard() {
+  return (
+    <div className="reading-card">
+      <h3 className="category-title">Currently reading</h3>
+      <IndexList items={profile.exploring ?? []} />
+    </div>
   )
 }

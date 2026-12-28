@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import Bookmark from '../components/Bookmark'
 import Frame from '../components/Frame'
 
 type NotFoundProps = {
@@ -13,16 +14,19 @@ export default function NotFound({
   return (
     <section className="title-page" aria-labelledby="not-found-title">
       <div className="container">
-        <Frame>
-          <p className="chapter-label">404</p>
-          <h1 id="not-found-title" className="chapter-title">
-            {title}
-          </h1>
-          <p className="title-page-text">{message}</p>
-          <Link to="/" className="gold-btn label-btn">
-            Back to Home
-          </Link>
-        </Frame>
+        <div className="sheet paper">
+          <Bookmark />
+          <Frame>
+            <p className="chapter-label">404</p>
+            <h1 id="not-found-title" className="chapter-title">
+              {title}
+            </h1>
+            <p className="title-page-text">{message}</p>
+            <Link to="/" className="gold-btn label-btn">
+              Back to Home
+            </Link>
+          </Frame>
+        </div>
       </div>
     </section>
   )
