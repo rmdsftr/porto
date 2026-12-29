@@ -4,7 +4,7 @@ import BookCover from '../components/BookCover'
 import Bookmark from '../components/Bookmark'
 import Chips from '../components/Chips'
 import Icon from '../components/Icon'
-import ImageSlider from '../components/ImageSlider'
+import PreviewSlider from '../components/PreviewSlider'
 import NotFound from './not-found'
 import { projects } from '../data/project'
 
@@ -87,10 +87,10 @@ export default function ProjectPage() {
             </ul>
           </section>
 
-          {detail.images && detail.images.length > 0 && (
+          {detail.previews && detail.previews.length > 0 && (
             <section className="project-block">
               <h2>Preview</h2>
-              <ImageSlider images={detail.images} label={detail.appName ?? project.title} />
+              <PreviewSlider previews={detail.previews} label={detail.appName ?? project.title} />
             </section>
           )}
 

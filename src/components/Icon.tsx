@@ -73,26 +73,6 @@ const icons = {
       <rect x="14" y="4.5" width="4" height="15" rx="1" />
     </g>
   ),
-  skipBack: <path fill="currentColor" stroke="none" d="M5 5h2.2v14H5zM20 5.5v13L9 12z" />,
-  skipForward: <path fill="currentColor" stroke="none" d="M16.8 5H19v14h-2.2zM4 5.5v13L15 12z" />,
-  shuffle: (
-    <>
-      <path d="m18 14 4 4-4 4" />
-      <path d="m18 2 4 4-4 4" />
-      <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" />
-      <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" />
-      <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" />
-    </>
-  ),
-  repeatOne: (
-    <>
-      <path d="m17 2 4 4-4 4" />
-      <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
-      <path d="m7 22-4-4 4-4" />
-      <path d="M21 13v1a4 4 0 0 1-4 4H3" />
-      <path d="M11 10h1v4" />
-    </>
-  ),
 } satisfies Record<string, ReactNode>
 
 export type IconName = keyof typeof icons

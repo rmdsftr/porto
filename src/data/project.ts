@@ -1,10 +1,73 @@
 import type { Project } from '../types/project'
 import envirooMobilePreview from '../assets/bank-sampah/preview-mobile-app.webp'
 import envirooWebPreview from '../assets/bank-sampah/preview-app-web.png'
+import bimbelinBrand from '../assets/bimbelin/brand.png'
+import bimbelinClip from '../assets/bimbelin/clip.mp4'
+import bimbelinClipPoster from '../assets/bimbelin/clip-poster.webp'
 
 export const volumeLabel = (index: number) => `VOL. ${String(index + 1).padStart(2, '0')}`
 
 export const projects: Project[] = [
+  {
+    slug: 'tutoring-management-bimbelin',
+    title: 'Tutoring Management System at Bimbel.in',
+    description:
+      'Tutoring management system connecting class scheduling, attendance, student assessments, student bills, and tutor fees in one workflow, with AI-generated student progress reports, name masking before data reaches the AI, and automated teaching reminders.',
+    tags: [
+      'Go (net/http)',
+      'React (Vite)',
+      'PostgreSQL',
+      'Redis',
+      'Gemini API',
+      'Cloudflare R2',
+      'Resend',
+      'Docker',
+      'VPS',
+    ],
+    status: 'In Production',
+    detail: {
+      appName: 'Bimbel.in',
+      overview:
+        'A web application built for the Bimbel.in tutoring center, consisting of a React web app and a Go backend, with separate pages for the owner and tutors. It covers each session from scheduling and attendance to assessment, and keeps records of student bills and tutor fees.',
+      repos: [
+        {
+          name: 'bimbelin-backend',
+          tech: [
+            'Go (net/http)',
+            'PostgreSQL',
+            'sqlc',
+            'Redis',
+            'Cloudflare R2',
+            'Gemini API',
+            'Resend',
+            'Docker',
+          ],
+          architecture:
+            'Modular monolith organized by business domain, with each module layered into handler → service → repository, type-safe database queries generated with sqlc, and separate adapters for AI, email, OAuth, and storage services.',
+        },
+        {
+          name: 'bimbelin-frontend',
+          tech: ['React', 'TypeScript', 'Vite', 'TanStack Query', 'Docker'],
+          architecture:
+            'Feature-based architecture where each module owns its API calls, custom hooks, and UI components, using TanStack Query for server state and role-based routing to separate owner and tutor pages.',
+        },
+      ],
+      features: [
+        'Prevented double-booking of tutors and students under concurrent requests by running schedule conflict checks inside database transactions with row-level locking.',
+        'Protected financial records from double billing and overpayment using row-level locks and database unique constraints.',
+        'Built AI-generated progress reports with Gemini, streaming results via Server-Sent Events and masking student and tutor names before data is sent to the AI.',
+        'Built an asynchronous email queue using goroutines and channels, with retries, idempotency keys, and graceful shutdown, plus a daily scheduler for teaching reminders.',
+        'Connected scheduling, attendance, assessments, student bills, and tutor fees in one data flow, so every bill and fee can be traced back to its session.',
+        'Secured the API with JWT authentication in HttpOnly cookies, role-based access control, single-session enforcement, and rate limiting (Redis + in-memory fallback).',
+        'Designed and implemented RESTful APIs in Go (net/http) backed by PostgreSQL, using sqlc for type-safe queries, Cloudflare R2 for file storage, and Resend for email delivery.',
+        'Containerized and deployed the backend and web application using Docker Compose on a Linux VPS, with health checks, automated database migrations, and traffic routed through Cloudflare Tunnel.',
+      ],
+      previews: [
+        { type: 'image', src: bimbelinBrand },
+        { type: 'clip', src: bimbelinClip, poster: bimbelinClipPoster },
+      ],
+    },
+  },
   {
     slug: 'digital-waste-bank',
     title: 'Digital Waste Bank Information System',
@@ -59,7 +122,10 @@ export const projects: Project[] = [
         'Secured the API with rate limiting (redis + in-memory fallback) and single-session enforcement.',
         'Wrote unit tests with Testify for core business logic; containerized and deployed the backend and web application using Docker on a Linux VPS.',
       ],
-      images: [envirooMobilePreview, envirooWebPreview],
+      previews: [
+        { type: 'image', src: envirooMobilePreview },
+        { type: 'image', src: envirooWebPreview },
+      ],
     },
   },
   {

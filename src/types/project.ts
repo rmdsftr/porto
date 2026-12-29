@@ -1,4 +1,4 @@
-export type ProjectStatus = 'On Going' | 'On Maintenance' | 'Finished'
+export type ProjectStatus = 'In Production' | 'On Going' | 'On Maintenance' | 'Finished'
 
 export type Repo = {
   name: string
@@ -7,12 +7,14 @@ export type Repo = {
   url?: string
 }
 
+export type Preview = { type: 'image'; src: string } | { type: 'clip'; src: string; poster: string }
+
 export type ProjectDetail = {
   appName?: string
   overview?: string
   repos: Repo[]
   features: string[]
-  images?: string[]
+  previews?: Preview[]
   sourceNote?: string
 }
 

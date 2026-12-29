@@ -24,13 +24,6 @@ export type TimelineItem = {
   description?: string
 }
 
-export type ThemeSong = {
-  title: string
-  artist: string
-  previewUrl: string
-  trackUrl: string
-}
-
 export type Library = {
   label: string
   volume: string
@@ -59,5 +52,4 @@ export type Profile = {
   education: TimelineItem[]
   organizations?: TimelineItem[]
   contactText: string
-  themeSong?: ThemeSong
 }

@@ -38,12 +38,12 @@ export const profile: Profile = {
     { category: 'Languages', items: ['Go', 'TypeScript', 'Dart', 'SQL', 'JavaScript', 'Python'] },
     {
       category: 'Backend',
-      items: ['Go (Gin)', 'Node.js (NestJS, Express.js)', 'REST API Development'],
+      items: ['Go (net/http, Gin)', 'Node.js (NestJS, Express.js)', 'REST API Development', 'Gemini API'],
     },
     { category: 'Databases', items: ['PostgreSQL', 'MySQL', 'Microsoft SQL Server', 'Redis'] },
     {
       category: 'Tools',
-      items: ['Git', 'Docker', 'VPS (Linux)', 'Postman', 'Cloudflare', 'Figma'],
+      items: ['Git', 'Docker', 'VPS (Linux)', 'Postman', 'sqlc', 'Cloudflare', 'Figma'],
     },
     { category: 'Frontend & Mobile', items: ['Flutter', 'React (Vite)'] },
   ],
@@ -101,12 +101,4 @@ export const profile: Profile = {
 
   contactText:
     "Have a project, a job opportunity, or just want to say hi? Send me a message and I'll get back to you as soon as I can.",
-
-  themeSong: {
-    title: 'Lose Control',
-    artist: 'Evanescence',
-    previewUrl:
-      'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/58/d4/4a/58d44ad5-e2fb-37f4-51b9-e410e25708d5/mzaf_14990133492139170660.plus.aac.p.m4a',
-    trackUrl: 'https://music.apple.com/id/album/lose-control/1440634103?i=1440634248',
-  },
 }
