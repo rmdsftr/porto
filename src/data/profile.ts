@@ -38,7 +38,7 @@ export const profile: Profile = {
     { category: 'Languages', items: ['Go', 'TypeScript', 'Dart', 'SQL', 'JavaScript', 'Python'] },
     {
       category: 'Backend',
-      items: ['Go (net/http, Gin)', 'Node.js (NestJS, Express.js)', 'REST API Development', 'Gemini API'],
+      items: ['Go (net/http, Gin)', 'Node.js (NestJS, Express.js)', 'REST API Development', 'LLM Integration (Gemini API)'],
     },
     { category: 'Databases', items: ['PostgreSQL', 'MySQL', 'Microsoft SQL Server', 'Redis'] },
     {
@@ -52,10 +52,22 @@ export const profile: Profile = {
 
   experiences: [
     {
-      title: 'Software Engineer (Project-Based)',
-      place: 'Andalas University',
-      period: 'Jan 2026 — now',
-      description: 'Built a waste bank management system and currently building an employee income and tax management application with a team.',
+      title: 'Freelance Software Engineer',
+      period: 'Jan 2026 — Present',
+      points: [
+        {
+          place: 'Bimbel.in',
+          text: 'Independently built a tutoring management system for a tutoring center, now in production.',
+        },
+        {
+          place: 'Andalas University',
+          text: 'Independently built a university-funded waste bank management system, piloted at 6 waste banks in Padang and now being rolled out to 2 campus waste banks.',
+        },
+        {
+          place: 'Andalas University',
+          text: 'Lead developer of a team developing an employee income and tax management system (early stage).',
+        },
+      ],
     },
     {
       title: 'IT Intern',

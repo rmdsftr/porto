@@ -44,12 +44,14 @@ export const projects: Project[] = [
           ],
           architecture:
             'Modular monolith organized by business domain, with each module layered into handler → service → repository, type-safe database queries generated with sqlc, and separate adapters for AI, email, OAuth, and storage services.',
+          url: 'https://github.com/rmdsftr/bimbelin-be',
         },
         {
           name: 'bimbelin-frontend',
           tech: ['React', 'TypeScript', 'Vite', 'TanStack Query', 'Docker'],
           architecture:
             'Feature-based architecture where each module owns its API calls, custom hooks, and UI components, using TanStack Query for server state and role-based routing to separate owner and tutor pages.',
+          url: 'https://github.com/rmdsftr/bimbelin-fe',
         },
       ],
       features: [
@@ -84,11 +86,11 @@ export const projects: Project[] = [
       'Docker',
       'VPS',
     ],
-    status: 'On Maintenance',
+    status: 'In Production',
     detail: {
       appName: 'ENVIROO',
       overview:
-        'A waste bank management system consisting of a Flutter mobile app, a React web application, and a Go backend, supporting two-tier (BSM–Customer) and three-tier (BSI–BSU–Customer) operational models. Piloted across several waste banks in Padang and funded by Andalas University.',
+        'A waste bank management system consisting of a Flutter mobile app, a React web application, and a Go backend, supporting two-tier (BSM–Customer) and three-tier (BSI–BSU–Customer) operational models. Piloted at 6 waste banks in Padang, now being rolled out to 2 campus waste banks, and funded by Andalas University.',
       repos: [
         {
           name: 'enviroo-backend',

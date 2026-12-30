@@ -637,6 +637,25 @@ html:has(.book-stage) .footer {
   line-height: 1.6;
 }
 
+.entry-points {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  padding-left: 18px;
+  color: var(--text-soft);
+  line-height: 1.6;
+  list-style: disc;
+
+  li::marker {
+    color: var(--accent);
+  }
+}
+
+.entry-point-place {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
 .volume {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -793,6 +812,7 @@ html:has(.book-stage) .footer {
   }
 
   .entry-description,
+  .entry-points,
   .volume-description,
   .epilogue-text {
     font-size: 14px;

@@ -17,11 +17,17 @@ export type SkillGroup = {
   items: string[]
 }
 
+export type TimelinePoint = {
+  place: string
+  text: string
+}
+
 export type TimelineItem = {
   title: string
-  place: string
+  place?: string
   period: string
   description?: string
+  points?: TimelinePoint[]
 }
 
 export type Library = {
