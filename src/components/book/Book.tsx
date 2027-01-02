@@ -92,7 +92,7 @@ export default function Book() {
 
   return (
     <PageNumbers value={pageNumbers}>
-      <section ref={stage} id="book" className="book-stage" aria-label={profile.library.title}>
+      <section ref={stage} id="book" className="book-stage" aria-label={profile.name}>
         <Shelves />
         {size && measured !== size && <MeasuringPage size={size} onMeasure={publish} />}
 
